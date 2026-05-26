@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAmericanEnglish — متابعة التقدم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===========================
+   CSS VARIABLES & RESET
+=========================== */
+:root {
+  --bg: #0a0c12;
+  --bg2: #0f1117;
+  --bg3: #161922;
+  --bg4: #1e2230;
+  --card: #13161f;
+  --card2: #1a1e2a;
+  --border: #252a38;
+  --border2: #2e3448;
+  --gold: #f0a500;
+  --gold2: #ffbe3d;
+  --gold-dim: rgba(240,165,0,0.12);
+  --gold-dim2: rgba(240,165,0,0.2);
+  --white: #f0f2f8;
+  --white2: #b8bdd0;
+  --white3: #6b7190;
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.15);
+  --red: #ef4444;
+  --text: #e8eaf2;
+  --radius: 14px;
+  --radius2: 10px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow2: 0 4px 16px rgba(0,0,0,0.3);
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ===========================
+   LOGIN PAGE
+=========================== */
+#login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(240,165,0,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(240,165,0,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(30,34,48,0.8) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.login-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(240,165,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,165,0,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  padding: 52px 44px;
+  width: min(480px, calc(100vw - 32px));
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(240,165,0,0.08);
+  animation: loginSlideIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes loginSlideIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-logo .logo-z {
+  display: inline-block;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -2px;
+  text-shadow: 0 0 40px rgba(240,165,0,0.4);
+}
+
+.login-logo .logo-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.login-logo .logo-subtitle {
+  font-size: 14px;
+  color: var(--white3);
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.login-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+.login-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white2);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.login-input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius2);
+  padding: 14px 18px;
+  font-size: 15px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--white);
+  outline: none;
+  transition: var(--transition);
+  direction: rtl;
+  text-align: right;
+}
+
+.login-input:focus {
+  border-color: var(--gold);
+  background: var(--bg4);
+  box-shadow: 0 0 0 3px rgba(240,165,0,0.12);
+}
+
+.login-input::placeholder { color: var(--white3); }
+
+.login-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--gold) 0%, #d4920a 100%);
+  color: #0a0c12;
+  border: none;
+  border-radius: var(--radius2);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.login-btn:hover::before { opacity: 1; }
+.login-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(240,165,0,0.35); }
+.login-btn:active { transform: translateY(0); }
+
+.login-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--white3);
+  margin-top: 16px;
+  font-weight: 400;
+}
+
+.login-error {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #fc9494;
+  margin-top: 12px;
+  display: none;
+}
+
+/* ===========================
+   DASHBOARD
+=========================== */
+#dashboard-page { display: none; min-height: 100vh; }
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10,12,18,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+}
+
+.header-logo {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-logo span {
+  color: var(--white2);
+  font-weight: 400;
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.header-spacer { flex: 1; }
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 50px;
+  padding: 6px 14px 6px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.user-badge .avatar {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--gold), #d4920a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0a0c12;
+}
+
+.user-badge .name { color: var(--white2); font-weight: 600; }
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 7px 14px;
+  color: var(--white3);
+  font-size: 12px;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.logout-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+/* MAIN CONTENT */
+.main {
+  padding-top: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-right: 24px;
+  padding-left: 24px;
+  padding-bottom: 60px;
+}
+
+/* STATS BAR */
+.stats-section {
+  padding: 40px 0 32px;
+  animation: fadeInUp 0.5s both;
+}
+
+.stats-hero {
+  background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.stats-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(240,165,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.stats-ring-container {
+  flex-shrink: 0;
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.ring-svg {
+  width: 100px;
+  height: 100px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--border2);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 251.2;
+  stroke-dashoffset: 251.2;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+  filter: drop-shadow(0 0 6px rgba(240,165,0,0.5));
+}
+
+.ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-pct {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.ring-label {
+  font-size: 9px;
+  color: var(--white3);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.stats-info { flex: 1; }
+
+.stats-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.stats-sub {
+  font-size: 14px;
+  color: var(--white3);
+  margin-bottom: 20px;
+}
+
+.stats-numbers {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-item { }
+.stat-val {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-lbl {
+  font-size: 12px;
+  color: var(--white3);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.overall-bar-wrap {
+  margin-top: 16px;
+  background: var(--border);
+  border-radius: 50px;
+  height: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.overall-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 100%);
+  border-radius: 50px;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px rgba(240,165,0,0.5);
+}
+
+/* SECTION HEADER */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.5s 0.1s both;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.section-count {
+  font-size: 12px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(240,165,0,0.25);
+  color: var(--gold);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* COURSE GRID */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .course-grid { grid-template-columns: 1fr; }
+  .stats-hero { flex-direction: column; text-align: center; }
+  .stats-numbers { justify-content: center; }
+  .header-logo span { display: none; }
+}
+
+/* COURSE CARD */
+.course-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  animation: fadeInUp 0.5s both;
+  cursor: pointer;
+  position: relative;
+}
+
+.course-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(240,165,0,0.1);
+}
+
+.card-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  background: var(--bg3);
+  transition: var(--transition);
+}
+
+.course-card:hover .card-thumb { transform: scale(1.02); }
+
+.card-thumb-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, var(--bg3) 0%, var(--bg4) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--white3);
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-thumb-placeholder .ph-icon {
+  font-size: 32px;
+  opacity: 0.4;
+}
+
+.card-thumb-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-completed-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--green);
+  color: white;
+  border-radius: 50px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(34,197,94,0.4);
+}
+
+.card-completed-badge.show { display: flex; }
+
+.card-body {
+  padding: 16px 18px 18px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  flex: 1;
+}
+
+.card-level {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 50px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.level-1 { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+.level-2 { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(240,165,0,0.25); }
+
+.card-ep-count {
+  font-size: 12px;
+  color: var(--white3);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-ep-count::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card-progress-wrap {
+  margin-bottom: 14px;
+}
+
+.card-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--white3);
+  margin-bottom: 6px;
+}
+
+.card-progress-label .watched-count { color: var(--gold); font-weight: 700; }
+
+.card-progress-bar {
+  background: var(--border);
+  border-radius: 50px;
+  height: 5px;
+  overflow: hidden;
+}
+
+.card-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 100%);
+  border-radius: 50px;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 6px rgba(240,165,0,0.4);
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-episodes {
+  flex: 1;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--white2);
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-episodes:hover {
+  background: var(--bg4);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-pdf {
+  background: var(--gold-dim);
+  border: 1px solid rgba(240,165,0,0.3);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--gold);
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-pdf:hover {
+  background: rgba(240,165,0,0.2);
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(240,165,0,0.2);
+}
+
+/* ===========================
+   MODAL
+=========================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+@media (min-width: 700px) {
+  .modal-overlay { align-items: center; }
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(40px);
+  transition: transform 0.35s cubic-bezier(0.34,1.2,0.64,1);
+  box-shadow: 0 -8px 48px rgba(0,0,0,0.5);
+}
+
+@media (min-width: 700px) {
+  .modal {
+    border-radius: 24px;
+    max-height: 88vh;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+
+.modal-overlay.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal-top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--white);
+  flex: 1;
+}
+
+.modal-level { font-size: 11px; }
+
+.modal-close {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--white3);
+  font-size: 16px;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.modal-close:hover { background: var(--bg4); color: var(--white); border-color: var(--white3); }
+
+.modal-progress-wrap {
+  background: var(--border);
+  border-radius: 50px;
+  height: 5px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.modal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 100%);
+  border-radius: 50px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 6px rgba(240,165,0,0.4);
+}
+
+.modal-progress-text {
+  font-size: 13px;
+  color: var(--white3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-progress-text .watched { color: var(--gold); font-weight: 700; }
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-mark-all {
+  background: var(--gold-dim);
+  border: 1px solid rgba(240,165,0,0.3);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: var(--gold);
+  font-size: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-mark-all:hover { background: rgba(240,165,0,0.2); }
+
+.btn-reset {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #f87171;
+  font-size: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-right: auto;
+}
+
+.btn-reset:hover { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.4); }
+
+.modal-body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 12px 24px 24px;
+}
+
+/* EPISODE ROW */
+.ep-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.ep-row:hover {
+  background: var(--bg3);
+  border-color: var(--border);
+}
+
+.ep-row.watched {
+  opacity: 0.65;
+}
+
+.ep-row.watched .ep-title { color: var(--white3); }
+
+.ep-thumb-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 112px;
+  height: 63px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg3);
+}
+
+.ep-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s;
+}
+
+.ep-row:hover .ep-thumb { transform: scale(1.04); }
+
+.ep-thumb-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg3), var(--bg4));
+  color: var(--white3);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 4px;
+}
+
+.ep-watched-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(34,197,94,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.ep-row.watched .ep-watched-overlay { opacity: 1; }
+
+.ep-check-icon {
+  width: 26px;
+  height: 26px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ep-info { flex: 1; min-width: 0; }
+
+.ep-num-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  color: var(--white3);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-bottom: 4px;
+  direction: ltr;
+}
+
+.ep-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white2);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ep-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.ep-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.ep-checkbox:hover { background: var(--bg4); }
+
+.ep-checkbox input[type="checkbox"] { display: none; }
+
+.custom-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+  background: var(--bg3);
+}
+
+.ep-row.watched .custom-checkbox {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(34,197,94,0.3);
+}
+
+.custom-checkbox::after {
+  content: '✓';
+  color: white;
+  font-size: 11px;
+  font-weight: 900;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.2s;
+}
+
+.ep-row.watched .custom-checkbox::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ep-checkbox-label {
+  font-size: 11px;
+  color: var(--white3);
+  font-weight: 500;
+}
+
+.ep-row.watched .ep-checkbox-label { color: var(--green); }
+
+.btn-watch {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: var(--white3);
+  font-size: 11px;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.btn-watch:hover {
+  background: var(--gold-dim);
+  border-color: rgba(240,165,0,0.4);
+  color: var(--gold);
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.course-card:nth-child(1) { animation-delay: 0.05s; }
+.course-card:nth-child(2) { animation-delay: 0.1s; }
+.course-card:nth-child(3) { animation-delay: 0.15s; }
+.course-card:nth-child(4) { animation-delay: 0.2s; }
+.course-card:nth-child(5) { animation-delay: 0.25s; }
+.course-card:nth-child(6) { animation-delay: 0.3s; }
+.course-card:nth-child(7) { animation-delay: 0.35s; }
+.course-card:nth-child(8) { animation-delay: 0.4s; }
+.course-card:nth-child(9) { animation-delay: 0.45s; }
+.course-card:nth-child(10) { animation-delay: 0.5s; }
+.course-card:nth-child(11) { animation-delay: 0.55s; }
+.course-card:nth-child(12) { animation-delay: 0.6s; }
+
+/* ===========================
+   CONFETTI
+=========================== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===========================
+   TOAST
+=========================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  z-index: 9000;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast.gold { border-color: rgba(240,165,0,0.4); color: var(--gold); }
+.toast.green { border-color: rgba(34,197,94,0.4); color: var(--green); }
+
+/* Mobile tweaks */
+@media (max-width: 500px) {
+  .ep-thumb-wrap { width: 80px; height: 45px; }
+  .ep-title { font-size: 12px; }
+  .ep-row { gap: 10px; padding: 10px 10px; }
+  .modal-body { padding: 12px 16px 20px; }
+  .modal-header { padding: 16px 16px 14px; }
+  .login-card { padding: 36px 24px; }
+  .stats-hero { padding: 20px; }
+  .main { padding-right: 16px; padding-left: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===========================
+     LOGIN PAGE
+=========================== -->
+<div id="login-page">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-z">Z</div>
+      <div class="logo-title">ZAmericanEnglish</div>
+      <div class="logo-subtitle">تتبع تقدمك في الكورسات — مع إبراهيم عادل</div>
+    </div>
+    <hr class="login-divider">
+    <label class="login-label" for="username-input">ادخل اسمك عشان نعرف تقدمك</label>
+    <input
+      class="login-input"
+      id="username-input"
+      type="text"
+      placeholder="اكتب اسمك هنا..."
+      maxlength="40"
+      autocomplete="off"
+    >
+    <div class="login-error" id="login-error">اكتب اسمك الأول عشان تقدر تدخل 🙏</div>
+    <button class="login-btn" id="login-btn">ابدأ / تسجيل الدخول ←</button>
+    <p class="login-note">مش محتاج باسورد — اسمك هو حسابك على الجهاز ده</p>
+  </div>
+</div>
+
+<!-- ===========================
+     DASHBOARD PAGE
+=========================== -->
+<div id="dashboard-page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      ZAmericanEnglish <span>متابعة التقدم</span>
+    </div>
+    <div class="header-spacer"></div>
+    <div class="user-badge">
+      <div class="avatar" id="user-avatar">?</div>
+      <span class="name" id="username-display">—</span>
+    </div>
+    <button class="logout-btn" id="logout-btn">خروج ↩</button>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- OVERALL STATS -->
+    <section class="stats-section">
+      <div class="stats-hero">
+        <div class="stats-ring-container">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-track" cx="50" cy="50" r="40"/>
+            <circle class="ring-progress" id="ring-progress" cx="50" cy="50" r="40"/>
+          </svg>
+          <div class="ring-text">
+            <div class="ring-pct" id="ring-pct">0%</div>
+            <div class="ring-label">تقدمك</div>
+          </div>
+        </div>
+        <div class="stats-info">
+          <div class="stats-title">تقدمك الإجمالي 🚀</div>
+          <div class="stats-sub">استمر — كل حلقة بتقربك أكثر من هدفك</div>
+          <div class="stats-numbers">
+            <div class="stat-item">
+              <div class="stat-val" id="stat-watched">0</div>
+              <div class="stat-lbl">حلقة شاهدتها</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-total">0</div>
+              <div class="stat-lbl">إجمالي الحلقات</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-courses">0</div>
+              <div class="stat-lbl">كورسات مكتملة</div>
+            </div>
+          </div>
+          <div class="overall-bar-wrap" style="margin-top:14px;">
+            <div class="overall-bar-fill" id="overall-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <div class="section-header">
+      <div class="section-title">الكورسات</div>
+      <div class="section-count" id="course-count-badge">0 كورس</div>
+    </div>
+
+    <div class="course-grid" id="course-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+  </main>
+</div>
+
+<!-- ===========================
+     MODAL
+=========================== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-top-row">
+        <div>
+          <div class="modal-title" id="modal-title">—</div>
+        </div>
+        <div id="modal-level-badge" class="card-level modal-level"></div>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-progress-wrap">
+        <div class="modal-progress-fill" id="modal-progress-fill" style="width:0%"></div>
+      </div>
+      <div class="modal-progress-text">
+        <span><span class="watched" id="modal-watched-count">0</span> / <span id="modal-total-count">0</span> حلقة شاهدتها</span>
+        <span id="modal-pct-text" style="color:var(--gold);font-weight:700;">0%</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-mark-all" id="btn-mark-all">✓ علّم الكل كـمشاهَد</button>
+        <button class="btn-reset" id="btn-reset">↺ إعادة تعيين التقدم</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- Episodes injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-container" id="confetti-container"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ===========================
+     JAVASCRIPT
+=========================== -->
+<script>
+// ===========================
+// COURSES DATA
+// ===========================
+const COURSES = [
+  {
+    id: "phonetics_l1",
+    name: "الصوتيات",
+    level: "المستوى الأول",
+    pdfUrl: "https://drive.google.com/file/d/1oGWppcxVwN8t6MqVy0OQWbXO7I2WC4pY/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تعلم الإنجليزية من الصفر حرفيا مع كورس الصوتيات وتعلم كيفية النطق الصحيح للحروف", url: "https://www.youtube.com/watch?v=804e5iDYzSc", thumb: "https://img.youtube.com/vi/804e5iDYzSc/maxresdefault.jpg" },
+      { num: "2", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 2", url: "https://www.youtube.com/watch?v=DTZAQ9B1yIU", thumb: "https://img.youtube.com/vi/DTZAQ9B1yIU/maxresdefault.jpg" },
+      { num: "3", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 3", url: "https://www.youtube.com/watch?v=ac0rDm-G2wM", thumb: "https://img.youtube.com/vi/ac0rDm-G2wM/maxresdefault.jpg" },
+      { num: "4", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 4", url: "https://www.youtube.com/watch?v=Lc7tVqD1Xl4", thumb: "https://img.youtube.com/vi/Lc7tVqD1Xl4/maxresdefault.jpg" },
+      { num: "5", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 5", url: "https://www.youtube.com/watch?v=Shn-VnocabE", thumb: "https://img.youtube.com/vi/Shn-VnocabE/maxresdefault.jpg" },
+      { num: "6", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 6", url: "https://www.youtube.com/watch?v=AH5S0i3PJ00", thumb: "https://img.youtube.com/vi/AH5S0i3PJ00/maxresdefault.jpg" },
+      { num: "7", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 7", url: "https://www.youtube.com/watch?v=fDD0qKMw1iQ", thumb: "https://img.youtube.com/vi/fDD0qKMw1iQ/maxresdefault.jpg" },
+      { num: "8", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 8", url: "https://www.youtube.com/watch?v=JuMgujNb4sI", thumb: "https://img.youtube.com/vi/JuMgujNb4sI/maxresdefault.jpg" },
+      { num: "9", title: "نطق حرف R في اللغة الانجليزية: تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 9", url: "https://www.youtube.com/watch?v=bnu4lt5g5RU", thumb: "https://img.youtube.com/vi/bnu4lt5g5RU/maxresdefault.jpg" },
+      { num: "10", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 10", url: "https://www.youtube.com/watch?v=Gc17j2Jj46Y", thumb: "https://img.youtube.com/vi/Gc17j2Jj46Y/maxresdefault.jpg" },
+      { num: "11", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح : كورس شامل للمبتدئين 11", url: "https://www.youtube.com/watch?v=zbKiMyIYQP8", thumb: "https://img.youtube.com/vi/zbKiMyIYQP8/maxresdefault.jpg" },
+      { num: "12", title: "كيف تنطق الكلمات الانجليزية بشكل صحيح : كورس شامل لتعلم الصوتيات في اللغة الانجليزية 12", url: "https://www.youtube.com/watch?v=HYy3zN4JN3Q", thumb: "https://img.youtube.com/vi/HYy3zN4JN3Q/maxresdefault.jpg" },
+      { num: "13", title: "كلمات انجليزية صعبة النطق باللهجة الامريكية واللهجة البريطانية : الحلقة 13 من كورس الصوتيات", url: "https://www.youtube.com/watch?v=T5CWmfET7vY", thumb: "https://img.youtube.com/vi/T5CWmfET7vY/maxresdefault.jpg" },
+      { num: "14", title: "كورس الصوتيات : تعلم نطق الحروف الانجليزية بشكل صحيح كورس شامل للمبتدئين 14", url: "https://www.youtube.com/watch?v=R_lxkkzyUqw", thumb: "https://img.youtube.com/vi/R_lxkkzyUqw/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "listening_l2",
+    name: "الاستماع",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1y0j9sQuXvCZfxvBU4zThj6vcg9FlNtVm/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تنمية وتطوير مهارة الاستماع للغة الانجليزية و اللهجات : كورس الاستماع المستوى الثاني : المقدمة", url: "https://www.youtube.com/watch?v=69o6sq9WdMs", thumb: "https://img.youtube.com/vi/69o6sq9WdMs/maxresdefault.jpg" },
+      { num: "2", title: "تنمية وتطوير مهارة الاستماع للغة الانجليزية واللهجات - كورس الاستماع المستوى الثاني 1", url: "https://www.youtube.com/watch?v=LjR4DRb_QSg", thumb: "https://img.youtube.com/vi/LjR4DRb_QSg/maxresdefault.jpg" },
+      { num: "3", title: "تنمية وتطوير مهارة الاستماع للغة الانجليزية - كورس الاستماع المستوى الثاني 2", url: "https://www.youtube.com/watch?v=AbIU37b8OoI", thumb: "https://img.youtube.com/vi/AbIU37b8OoI/maxresdefault.jpg" },
+      { num: "4", title: "تحسين مهارة الاستماع في اللغة الانجليزية كورس الاستماع المستوى الثاني 3", url: "https://www.youtube.com/watch?v=2pzMTl77zB0", thumb: "https://img.youtube.com/vi/2pzMTl77zB0/maxresdefault.jpg" },
+      { num: "5", title: "تحسين مهارة الاستماع في اللغة الانجليزية كورس الاستماع المستوى الثاني 4", url: "https://www.youtube.com/watch?v=RrAOzvDMGbA", thumb: "https://img.youtube.com/vi/RrAOzvDMGbA/maxresdefault.jpg" },
+      { num: "6", title: "تنمية مهارة الاستماع في اللغة الانجليزية كورس الاستماع المستوى الثاني 5", url: "https://www.youtube.com/watch?v=ZiYssdbYeCY", thumb: "https://img.youtube.com/vi/ZiYssdbYeCY/maxresdefault.jpg" },
+      { num: "7", title: "تقوية مهارة الاستماع في اللغة الانجليزية كورس تحسين الاستماع المستوى الثاني 6", url: "https://www.youtube.com/watch?v=3OgzNXeaS0Y", thumb: "https://img.youtube.com/vi/3OgzNXeaS0Y/maxresdefault.jpg" },
+      { num: "8", title: "تقوية مهارة الاستماع في اللغة الانجليزية كورس الاستماع المستوى الثاني 7", url: "https://www.youtube.com/watch?v=wfnxcTMQPok", thumb: "https://img.youtube.com/vi/wfnxcTMQPok/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "tell_story_l2",
+    name: "Tell Me a Story",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/18KcAxKiFm3--VzGUfQIR4Vsu8TbewI9B/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تعلم اللغة الانجليزية من خلال قصة كورس tell me a story 1 - قصص انجليزية متحركة", url: "https://www.youtube.com/watch?v=I66IemcRWi0", thumb: "https://img.youtube.com/vi/I66IemcRWi0/maxresdefault.jpg" },
+      { num: "2", title: "تعلم اللغة الانجليزية من خلال قصة كورس قصص انجليزية متحركة Tell me a story 2", url: "https://www.youtube.com/watch?v=Grq_1UslQW0", thumb: "https://img.youtube.com/vi/Grq_1UslQW0/maxresdefault.jpg" },
+      { num: "3", title: "قصص انجليزية تعلم اللغة الانجليزية من خلال قصة كورس tell me a story 3", url: "https://www.youtube.com/watch?v=r2qrEF2fcJU", thumb: "https://img.youtube.com/vi/r2qrEF2fcJU/maxresdefault.jpg" },
+      { num: "4", title: "تعلم اللغة الانجليزية من خلال قصة كورس قصص انجليزية متحركة Tell me a story 4", url: "https://www.youtube.com/watch?v=opm2iR_rFD4", thumb: "https://img.youtube.com/vi/opm2iR_rFD4/maxresdefault.jpg" },
+      { num: "5", title: "قصص انجليزية تعلم اللغة الانجليزية من خلال قصة كورس tell me a story 5", url: "https://www.youtube.com/watch?v=V8y_wet-kg0", thumb: "https://img.youtube.com/vi/V8y_wet-kg0/maxresdefault.jpg" },
+      { num: "6", title: "قصص انجليزية تعلم اللغة الانجليزية من خلال قصة كورس tell me a story 6", url: "https://www.youtube.com/watch?v=0uQFuRE7tQQ", thumb: "https://img.youtube.com/vi/0uQFuRE7tQQ/maxresdefault.jpg" },
+      { num: "7", title: "تعلم اللغة الانجليزية من خلال قصة قصيرة كورس Tell me a story 7", url: "https://www.youtube.com/watch?v=X0al4eeXFtE", thumb: "https://img.youtube.com/vi/X0al4eeXFtE/maxresdefault.jpg" },
+      { num: "8", title: "تعلم اللغة الانجليزية من خلال قصة tell me a story 9", url: "https://www.youtube.com/watch?v=y7dZMbxCblE", thumb: "https://img.youtube.com/vi/y7dZMbxCblE/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "grammar_l2",
+    name: "القواعد",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/19A9yj57P-h2NNRCTpvqy19rOdbu4R3iF/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "شرح قاعدة gerund تحويل الفعل الى اسم : قواعد اللغة الانجليزية كاملة : المستوى الثاني 1", url: "https://www.youtube.com/watch?v=BIcGYNDUOJw", thumb: "https://img.youtube.com/vi/BIcGYNDUOJw/maxresdefault.jpg" },
+      { num: "2", title: "شرح قاعدة infinitive مصدر الفعل : قواعد اللغة الانجليزية كاملة المستوى الثاني 2", url: "https://www.youtube.com/watch?v=TsB89rgEMCc", thumb: "https://img.youtube.com/vi/TsB89rgEMCc/maxresdefault.jpg" },
+      { num: "3", title: "الفرق بين gerund و infinitive قواعد اللغة الانجليزية كاملة 3", url: "https://www.youtube.com/watch?v=hDjEOm6hQro", thumb: "https://img.youtube.com/vi/hDjEOm6hQro/maxresdefault.jpg" },
+      { num: "4", title: "قاعدة used to - شرح قواعد اللغة الانجليزية كاملة المستوى الثاني 4", url: "https://www.youtube.com/watch?v=Dd8g5ebR-Q8", thumb: "https://img.youtube.com/vi/Dd8g5ebR-Q8/maxresdefault.jpg" },
+      { num: "5", title: "شرح had better و should قواعد اللغة الانجليزية للمبتدئين المستوى الثاني 5", url: "https://www.youtube.com/watch?v=8SVCdSJMCTQ", thumb: "https://img.youtube.com/vi/8SVCdSJMCTQ/maxresdefault.jpg" },
+      { num: "6", title: "شرح الحال والصفة في اللغة الانجليزية Adverb & Adjective - قواعد اللغة الانجليزية كاملة 6", url: "https://www.youtube.com/watch?v=zP_m0L2e7d0", thumb: "https://img.youtube.com/vi/zP_m0L2e7d0/maxresdefault.jpg" },
+      { num: "7", title: "تشكيل الظرف ومكانه في الجملة - انواع الحال في اللغة الانجليزية كورس القواعد 7", url: "https://www.youtube.com/watch?v=JFowajfA78U", thumb: "https://img.youtube.com/vi/JFowajfA78U/maxresdefault.jpg" },
+      { num: "8", title: "تقوية وتضعيف الصفة في اللغة الانجليزية كورس قواعد الانجليزي intensifiers downtoners", url: "https://www.youtube.com/watch?v=8B2x1eZ114k", thumb: "https://img.youtube.com/vi/8B2x1eZ114k/maxresdefault.jpg" },
+      { num: "9", title: "اداة التعريف في اللغة الانجليزية بدون حفظ كورس قواعد اللغة الانجليزية 9", url: "https://www.youtube.com/watch?v=zQfcxdQQDCs", thumb: "https://img.youtube.com/vi/zQfcxdQQDCs/maxresdefault.jpg" },
+      { num: "10", title: "الصفات القوية في اللغة الانجليزية strong adjective بدون very", url: "https://www.youtube.com/watch?v=7UEbxb3D7eY", thumb: "https://img.youtube.com/vi/7UEbxb3D7eY/maxresdefault.jpg" },
+      { num: "11", title: "المبني للمجهول في اللغة الانجليزية - شرح قاعدة المبني للمجهول من كورس القواعد 11", url: "https://www.youtube.com/watch?v=Jit7q5W8Has", thumb: "https://img.youtube.com/vi/Jit7q5W8Has/maxresdefault.jpg" },
+      { num: "12", title: "المضارع التام في اللغة الانجليزية كورس القواعد المستوى الثاني 13", url: "https://www.youtube.com/watch?v=gv7cas1OPiA", thumb: "https://img.youtube.com/vi/gv7cas1OPiA/maxresdefault.jpg" },
+      { num: "13", title: "المضارع التام و الماضي البسيط : الفرق المنطقي بين الازمنة في قواعد اللغة الانجليزية", url: "https://www.youtube.com/watch?v=RV1nAfoKM8s", thumb: "https://img.youtube.com/vi/RV1nAfoKM8s/maxresdefault.jpg" },
+      { num: "14", title: "قاعدة after before when : قواعد اللغة الانجليزية", url: "https://www.youtube.com/watch?v=3NORCJ8cv1Q", thumb: "https://img.youtube.com/vi/3NORCJ8cv1Q/maxresdefault.jpg" },
+      { num: "15", title: "المبني للمجهول في اللغة الانجليزية : كورس القواعد المستوى الثاني 12", url: "https://www.youtube.com/watch?v=FKxJyB93r3c", thumb: "https://img.youtube.com/vi/FKxJyB93r3c/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "reading_l2",
+    name: "القراءة",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1mmsEP8aaLcAvj93g7TlRcqOoLxbew7xu/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تعلم القراءة باللغة الانجليزية - كورس القراءة المستوى الثاني", url: "https://www.youtube.com/watch?v=feLy3lDC0Xo", thumb: "https://img.youtube.com/vi/feLy3lDC0Xo/maxresdefault.jpg" },
+      { num: "2", title: "تعلم القراءة باللغة الانجليزية كورس القراءة المستوى الثاني 2", url: "https://www.youtube.com/watch?v=wJoBZ92d-qo", thumb: "https://img.youtube.com/vi/wJoBZ92d-qo/maxresdefault.jpg" },
+      { num: "3", title: "تعلم القراءة باللغة الانجليزية كورس القراءة المستوى الثاني 3", url: "https://www.youtube.com/watch?v=FwSK5GdW5o8", thumb: "https://img.youtube.com/vi/FwSK5GdW5o8/maxresdefault.jpg" },
+      { num: "4", title: "تعلم القراءة باللغة الانجليزية كورس القراءة المستوى الثاني 4", url: "https://www.youtube.com/watch?v=tG8F3qQrIHE", thumb: "https://img.youtube.com/vi/tG8F3qQrIHE/maxresdefault.jpg" },
+      { num: "5", title: "تعلم القراءة باللغة الانجليزية - كورس القراءة المستوى الثاني 5", url: "https://www.youtube.com/watch?v=r6qrfQT_2_4", thumb: "https://img.youtube.com/vi/r6qrfQT_2_4/maxresdefault.jpg" },
+      { num: "6", title: "تعلم القراءة باللغة الانجليزية كورس القراءة المستوى الثاني 6", url: "https://www.youtube.com/watch?v=xAsPyPgXVok", thumb: "https://img.youtube.com/vi/xAsPyPgXVok/maxresdefault.jpg" },
+      { num: "7", title: "تعلم القراءة باللغة الانجليزية كورس القراءة المستوى الثاني 7", url: "https://www.youtube.com/watch?v=G6z5A77iZjw", thumb: "https://img.youtube.com/vi/G6z5A77iZjw/maxresdefault.jpg" },
+      { num: "8", title: "تعلم القراءة باللغة الانجليزية : كورس القراءة المستوى الثاني : الحلقة الاخيرة", url: "https://www.youtube.com/watch?v=RwExvqFFat4", thumb: "https://img.youtube.com/vi/RwExvqFFat4/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "english_bits_l2",
+    name: "English Bits",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1J8ArRpWglFvJY_AIjsYblvHdIhO5Ls-6/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "كورسات تعليم اللغة الانجليزية في رمضان - كورس English Bits يوميا", url: "https://www.youtube.com/watch?v=oweoO7G2DnQ", thumb: "https://img.youtube.com/vi/oweoO7G2DnQ/maxresdefault.jpg" },
+      { num: "2", title: "الفرق بين only just - English Bits 1", url: "https://www.youtube.com/watch?v=qkdb0GdTvSg", thumb: "https://img.youtube.com/vi/qkdb0GdTvSg/maxresdefault.jpg" },
+      { num: "3", title: "امثال ومصطلحات انجليزية - English Bits 2", url: "https://www.youtube.com/watch?v=A9j3p5UfJ6E", thumb: "https://img.youtube.com/vi/A9j3p5UfJ6E/maxresdefault.jpg" },
+      { num: "4", title: "تعلم العامية الامريكية - English Bits 3", url: "https://www.youtube.com/watch?v=QtlOKib3XRY", thumb: "https://img.youtube.com/vi/QtlOKib3XRY/maxresdefault.jpg" },
+      { num: "5", title: "الفرق بين till until - English Bits 4", url: "https://www.youtube.com/watch?v=zYdrTw1YvOo", thumb: "https://img.youtube.com/vi/zYdrTw1YvOo/maxresdefault.jpg" },
+      { num: "6", title: "امثال ومصطلحات انجليزية - English Bits 5", url: "https://www.youtube.com/watch?v=HMxZjAvKrbI", thumb: "https://img.youtube.com/vi/HMxZjAvKrbI/maxresdefault.jpg" },
+      { num: "7", title: "تعلم العامية الامريكية - English Bits 6", url: "https://www.youtube.com/watch?v=iGjnD89rKOI", thumb: "https://img.youtube.com/vi/iGjnD89rKOI/maxresdefault.jpg" },
+      { num: "8", title: "الفرق بين start begin - English Bits 7", url: "https://www.youtube.com/watch?v=bzgQNhu6nKM", thumb: "https://img.youtube.com/vi/bzgQNhu6nKM/maxresdefault.jpg" },
+      { num: "9", title: "امثال ومصطلحات انجليزية - English Bits 8", url: "https://www.youtube.com/watch?v=AgjimuZnw8Q", thumb: "https://img.youtube.com/vi/AgjimuZnw8Q/maxresdefault.jpg" },
+      { num: "10", title: "قاعدة such و such that - English Bits 9", url: "https://www.youtube.com/watch?v=3WCxm84MlQs", thumb: "https://img.youtube.com/vi/3WCxm84MlQs/maxresdefault.jpg" },
+      { num: "11", title: "امثال ومصطلحات انجليزية - English Bits 10", url: "https://www.youtube.com/watch?v=MWMVW3h9YY8", thumb: "https://img.youtube.com/vi/MWMVW3h9YY8/maxresdefault.jpg" },
+      { num: "12", title: "تعلم العامية الامريكية - English Bits 11", url: "https://www.youtube.com/watch?v=mYfRJrQN5v8", thumb: "https://img.youtube.com/vi/mYfRJrQN5v8/maxresdefault.jpg" },
+      { num: "13", title: "الفرق بين need و want - English Bits 12", url: "https://www.youtube.com/watch?v=Y-K_e7-AxyU", thumb: "https://img.youtube.com/vi/Y-K_e7-AxyU/maxresdefault.jpg" },
+      { num: "14", title: "امثال ومصطلحات انجليزية - English Bits 13", url: "https://www.youtube.com/watch?v=lOiACwJiZt4", thumb: "https://img.youtube.com/vi/lOiACwJiZt4/maxresdefault.jpg" },
+      { num: "15", title: "تعلم العامية الامريكية - English Bits 14", url: "https://www.youtube.com/watch?v=iuW0VasDoZo", thumb: "https://img.youtube.com/vi/iuW0VasDoZo/maxresdefault.jpg" },
+      { num: "16", title: "الفرق بين each every all - English Bits 15", url: "https://www.youtube.com/watch?v=T926niMpgI0", thumb: "https://img.youtube.com/vi/T926niMpgI0/maxresdefault.jpg" },
+      { num: "17", title: "تعلم العامية الامريكية - English Bits 16", url: "https://www.youtube.com/watch?v=d-NdomddlyI", thumb: "https://img.youtube.com/vi/d-NdomddlyI/maxresdefault.jpg" },
+      { num: "18", title: "الفرق بين image picture photo - English Bits 17", url: "https://www.youtube.com/watch?v=Vi3FNJ3e7vc", thumb: "https://img.youtube.com/vi/Vi3FNJ3e7vc/maxresdefault.jpg" },
+      { num: "19", title: "تعلم اللهجة الامريكية العامية - English Bits 18", url: "https://www.youtube.com/watch?v=o2TsbsP-Cn0", thumb: "https://img.youtube.com/vi/o2TsbsP-Cn0/maxresdefault.jpg" },
+      { num: "20", title: "الفرق بين other another - English Bits 19", url: "https://www.youtube.com/watch?v=1MYtt25AjnI", thumb: "https://img.youtube.com/vi/1MYtt25AjnI/maxresdefault.jpg" },
+      { num: "21", title: "الفرق بين no not none - English Bits 20", url: "https://www.youtube.com/watch?v=uObGNvkdV4A", thumb: "https://img.youtube.com/vi/uObGNvkdV4A/maxresdefault.jpg" },
+      { num: "22", title: "الافعال المركبة ask out ask around - English Bits 21", url: "https://www.youtube.com/watch?v=ApYXez0vfRc", thumb: "https://img.youtube.com/vi/ApYXez0vfRc/maxresdefault.jpg" },
+      { num: "23", title: "الفرق بين such و so - English Bits 22", url: "https://www.youtube.com/watch?v=1OU8xRIhH3w", thumb: "https://img.youtube.com/vi/1OU8xRIhH3w/maxresdefault.jpg" },
+      { num: "24", title: "الفرق بين need to, have to, must - English Bits 23", url: "https://www.youtube.com/watch?v=iztrZFlL-uY", thumb: "https://img.youtube.com/vi/iztrZFlL-uY/maxresdefault.jpg" },
+      { num: "25", title: "شرح الـ idioms في اللغة الانجليزية - English Bits 24", url: "https://www.youtube.com/watch?v=6dXc9SQA3O4", thumb: "https://img.youtube.com/vi/6dXc9SQA3O4/maxresdefault.jpg" },
+      { num: "26", title: "الفرق بين a lot of و lots of - English Bits 25", url: "https://www.youtube.com/watch?v=bTvwLzRiUf0", thumb: "https://img.youtube.com/vi/bTvwLzRiUf0/maxresdefault.jpg" },
+      { num: "27", title: "الفرق بين in the end و at the end - English Bits 26", url: "https://www.youtube.com/watch?v=oGL5dlOZxDU", thumb: "https://img.youtube.com/vi/oGL5dlOZxDU/maxresdefault.jpg" },
+      { num: "28", title: "الفرق بين like و as - English Bits 27", url: "https://www.youtube.com/watch?v=uOkJVmpTYRk", thumb: "https://img.youtube.com/vi/uOkJVmpTYRk/maxresdefault.jpg" },
+      { num: "29", title: "الفرق بين history historic historical - English Bits 28", url: "https://www.youtube.com/watch?v=9RAq8edblbs", thumb: "https://img.youtube.com/vi/9RAq8edblbs/maxresdefault.jpg" },
+      { num: "30", title: "الفرق بين special, specially, especially - English Bits 29", url: "https://www.youtube.com/watch?v=E0quKPVNOSI", thumb: "https://img.youtube.com/vi/E0quKPVNOSI/maxresdefault.jpg" },
+      { num: "31", title: "خطا شائع يربك متعلمي اللغة الانجليزية - English Bits 30", url: "https://www.youtube.com/watch?v=pxey_hpgEY4", thumb: "https://img.youtube.com/vi/pxey_hpgEY4/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "phonetics_l2",
+    name: "الصوتيات",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1oGWppcxVwN8t6MqVy0OQWbXO7I2WC4pY/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "كورس شامل لشرح الصوتيات في اللغة الانجليزية البريطانية والامريكية - المقدمة", url: "https://www.youtube.com/watch?v=1CR0Tupf4-0", thumb: "https://img.youtube.com/vi/1CR0Tupf4-0/maxresdefault.jpg" },
+      { num: "2", title: "كورس شامل لشرح الصوتيات تحسين النطق 1", url: "https://www.youtube.com/watch?v=ftLb3sxHRKg", thumb: "https://img.youtube.com/vi/ftLb3sxHRKg/maxresdefault.jpg" },
+      { num: "3", title: "كورس شامل لشرح الصوتيات حل مشكلة التهجي والنطق 2", url: "https://www.youtube.com/watch?v=SkDJuqqBCMs", thumb: "https://img.youtube.com/vi/SkDJuqqBCMs/maxresdefault.jpg" },
+      { num: "4", title: "كورس شامل لشرح الصوتيات حل مشكلة التهجي والنطق 3", url: "https://www.youtube.com/watch?v=qH5OGY9NnRE", thumb: "https://img.youtube.com/vi/qH5OGY9NnRE/maxresdefault.jpg" },
+      { num: "5", title: "شرح الصوتيات في اللغة الانجليزية حل مشكلة التهجي و النطق 4", url: "https://www.youtube.com/watch?v=CVRtUUj9CYU", thumb: "https://img.youtube.com/vi/CVRtUUj9CYU/maxresdefault.jpg" },
+      { num: "6", title: "نطق صوت e وصوت i - كورس الصوتيات تحسين النطق 6", url: "https://www.youtube.com/watch?v=x3Z5VvFvTw8", thumb: "https://img.youtube.com/vi/x3Z5VvFvTw8/maxresdefault.jpg" },
+      { num: "7", title: "كورس شامل لشرح الصوتيات تحسين النطق البريطاني و الامريكي 7", url: "https://www.youtube.com/watch?v=_kwTVbouUZw", thumb: "https://img.youtube.com/vi/_kwTVbouUZw/maxresdefault.jpg" },
+      { num: "8", title: "كورس شامل لشرح الصوتيات تحسين النطق البريطاني و الامريكي 8", url: "https://www.youtube.com/watch?v=85eDNdK5uPQ", thumb: "https://img.youtube.com/vi/85eDNdK5uPQ/maxresdefault.jpg" },
+      { num: "9", title: "كورس شامل لشرح الصوتيات تحسين النطق البريطاني والامريكي 9", url: "https://www.youtube.com/watch?v=W6l3o2hoF3o", thumb: "https://img.youtube.com/vi/W6l3o2hoF3o/maxresdefault.jpg" },
+      { num: "10", title: "نطق الـ o البريطانية - كورس الصوتيات 11", url: "https://www.youtube.com/watch?v=dlQAqr0QIDc", thumb: "https://img.youtube.com/vi/dlQAqr0QIDc/maxresdefault.jpg" },
+      { num: "11", title: "تعلم الصوتيات في اللغة الانجليزية البريطانية والامريكية 12", url: "https://www.youtube.com/watch?v=D1crmDWGK_0", thumb: "https://img.youtube.com/vi/D1crmDWGK_0/maxresdefault.jpg" },
+      { num: "12", title: "شرح الصوتيات في اللغة الانجليزية كورس الصوتيات المستوى الثاني 13", url: "https://www.youtube.com/watch?v=wPPO0078mUU", thumb: "https://img.youtube.com/vi/wPPO0078mUU/maxresdefault.jpg" },
+      { num: "13", title: "لا تنطق (ng) - الصوتيات المستوى الثاني 14", url: "https://www.youtube.com/watch?v=EtDefwtu8h0", thumb: "https://img.youtube.com/vi/EtDefwtu8h0/maxresdefault.jpg" },
+      { num: "14", title: "تعلم الصوتيات الانجليزية البريطانية والامريكية 15", url: "https://www.youtube.com/watch?v=bo_2u7MNmrA", thumb: "https://img.youtube.com/vi/bo_2u7MNmrA/maxresdefault.jpg" },
+      { num: "15", title: "تعلم الصوتيات الانجليزية البريطانية والامريكية 16", url: "https://www.youtube.com/watch?v=1JzWaYOxdls", thumb: "https://img.youtube.com/vi/1JzWaYOxdls/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "conversation_l2",
+    name: "المحادثة",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1pjzYDdrfrV7OBr0KIBuiDcAFoo6XvzkT/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "المحادثات اليومية باللغة الانجليزية : تعلم المحادثة الانجليزية الامريكية المستوى الثاني 1", url: "https://www.youtube.com/watch?v=uJl6jg4smtw", thumb: "https://img.youtube.com/vi/uJl6jg4smtw/maxresdefault.jpg" },
+      { num: "2", title: "المحادثات اليومية باللغة الانجليزية المستوى الثاني 2", url: "https://www.youtube.com/watch?v=m8awQmONl5g", thumb: "https://img.youtube.com/vi/m8awQmONl5g/maxresdefault.jpg" },
+      { num: "3", title: "المحادثات اليومية باللغة الانجليزية المستوى الثاني 3", url: "https://www.youtube.com/watch?v=owd-5mASxro", thumb: "https://img.youtube.com/vi/owd-5mASxro/maxresdefault.jpg" },
+      { num: "4", title: "المحادثات اليومية باللغة الانجليزية المستوى الثاني 4", url: "https://www.youtube.com/watch?v=QXGJ2Thf_o8", thumb: "https://img.youtube.com/vi/QXGJ2Thf_o8/maxresdefault.jpg" },
+      { num: "5", title: "المحادثات اليومية باللغة الانجليزية المستوى الثاني 5", url: "https://www.youtube.com/watch?v=VLayMoaGcxc", thumb: "https://img.youtube.com/vi/VLayMoaGcxc/maxresdefault.jpg" },
+      { num: "6", title: "المحادثات اليومية باللغة الانجليزية المستوى الثاني 6", url: "https://www.youtube.com/watch?v=qDoMjhP1OAk", thumb: "https://img.youtube.com/vi/qDoMjhP1OAk/maxresdefault.jpg" },
+      { num: "7", title: "المحادثات اليومية باللغة الانجليزية المستوى الثاني 7", url: "https://www.youtube.com/watch?v=zghKRHesS0E", thumb: "https://img.youtube.com/vi/zghKRHesS0E/maxresdefault.jpg" },
+      { num: "8", title: "محادثة بين شخصين باللغة الانجليزية مترجمة - محادثات المواقف اليومية 8", url: "https://www.youtube.com/watch?v=lEDGw6dwH2Q", thumb: "https://img.youtube.com/vi/lEDGw6dwH2Q/maxresdefault.jpg" },
+      { num: "9", title: "محادثة بين شخصين باللغة الانجليزية مترجمة - محادثات المواقف اليومية 9", url: "https://www.youtube.com/watch?v=K2H-jNm3wUc", thumb: "https://img.youtube.com/vi/K2H-jNm3wUc/maxresdefault.jpg" },
+      { num: "10", title: "Short English Conversation : Easy to understand", url: "https://www.youtube.com/watch?v=Vj--nmfob5A", thumb: "https://img.youtube.com/vi/Vj--nmfob5A/maxresdefault.jpg" },
+      { num: "11", title: "تعلم المحادثة باللغة الانجليزية كورس المحادثة المستوى الثاني 11", url: "https://www.youtube.com/watch?v=BaI4eBGDqKs", thumb: "https://img.youtube.com/vi/BaI4eBGDqKs/maxresdefault.jpg" },
+      { num: "12", title: "تعلم المحادثة باللغة الانجليزية - كورس المحادثة المستوى الثاني 12", url: "https://www.youtube.com/watch?v=DwAceZq61fI", thumb: "https://img.youtube.com/vi/DwAceZq61fI/maxresdefault.jpg" },
+      { num: "13", title: "تعلم المحادثة باللغة الانجليزية كورس المحادثة المستوى الثاني 13", url: "https://www.youtube.com/watch?v=p7qvDFW1jSw", thumb: "https://img.youtube.com/vi/p7qvDFW1jSw/maxresdefault.jpg" },
+      { num: "14", title: "تعلم المحادثة باللغة الانجليزية كورس المحادثة المستوى الثاني 14", url: "https://www.youtube.com/watch?v=EUDDOW-Jk3A", thumb: "https://img.youtube.com/vi/EUDDOW-Jk3A/maxresdefault.jpg" },
+      { num: "15", title: "تعلم المحادثة باللغة الانجليزية كورس المحادثة المستوى الثاني 15", url: "https://www.youtube.com/watch?v=bCxbDWavF2o", thumb: "https://img.youtube.com/vi/bCxbDWavF2o/maxresdefault.jpg" },
+      { num: "16", title: "كورس المحادثة المستوى الثاني الحلقة 16 | ابراهيم عادل", url: "https://www.youtube.com/watch?v=ftc58Lyj3ds", thumb: "https://img.youtube.com/vi/ftc58Lyj3ds/maxresdefault.jpg" },
+      { num: "17", title: "كورس المحادثة المستوى الثاني الحلقة 17 | ابراهيم عادل", url: "https://www.youtube.com/watch?v=sSW_xvBK0_I", thumb: "https://img.youtube.com/vi/sSW_xvBK0_I/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "thinking_l2",
+    name: "التفكير بالإنجليزي",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1FSx4kzb9tfIvgkLzVibb7-zDUT5u8YwP/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تعلم اهم الكلمات والمصطلحات الانجليزية - مقدمة شرح الكورس", url: "https://www.youtube.com/watch?v=xHkDC4Hg1mo", thumb: "https://img.youtube.com/vi/xHkDC4Hg1mo/maxresdefault.jpg" },
+      { num: "2", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 1", url: "https://www.youtube.com/watch?v=vsnj8-LoStM", thumb: "https://img.youtube.com/vi/vsnj8-LoStM/maxresdefault.jpg" },
+      { num: "3", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 2", url: "https://www.youtube.com/watch?v=NDgJghTf3Vo", thumb: "https://img.youtube.com/vi/NDgJghTf3Vo/maxresdefault.jpg" },
+      { num: "4", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 3", url: "https://www.youtube.com/watch?v=stTrJvGDZBY", thumb: "https://img.youtube.com/vi/stTrJvGDZBY/maxresdefault.jpg" },
+      { num: "5", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 4", url: "https://www.youtube.com/watch?v=N_pGRb3MYKA", thumb: "https://img.youtube.com/vi/N_pGRb3MYKA/maxresdefault.jpg" },
+      { num: "6", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 5", url: "https://www.youtube.com/watch?v=zE8FC1I4_HM", thumb: "https://img.youtube.com/vi/zE8FC1I4_HM/maxresdefault.jpg" },
+      { num: "7", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 6", url: "https://www.youtube.com/watch?v=KLxxVjAK1r4", thumb: "https://img.youtube.com/vi/KLxxVjAK1r4/maxresdefault.jpg" },
+      { num: "8", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 7", url: "https://www.youtube.com/watch?v=rZu5Zui_eks", thumb: "https://img.youtube.com/vi/rZu5Zui_eks/maxresdefault.jpg" },
+      { num: "9", title: "تعلم التفكير باللغة الانجليزية - كورس التفكير بالانجليزي 8", url: "https://www.youtube.com/watch?v=GvsETkMyUrE", thumb: "https://img.youtube.com/vi/GvsETkMyUrE/maxresdefault.jpg" },
+      { num: "10", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 9", url: "https://www.youtube.com/watch?v=7a9lyxoGOAo", thumb: "https://img.youtube.com/vi/7a9lyxoGOAo/maxresdefault.jpg" },
+      { num: "11", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 10", url: "https://www.youtube.com/watch?v=acpsxweGXuk", thumb: "https://img.youtube.com/vi/acpsxweGXuk/maxresdefault.jpg" },
+      { num: "12", title: "تعلم التفكير باللغة الانجليزية - اهم الكلمات والمصطلحات 11", url: "https://www.youtube.com/watch?v=Xff87Gc6TlQ", thumb: "https://img.youtube.com/vi/Xff87Gc6TlQ/maxresdefault.jpg" },
+      { num: "13", title: "التفكير باللغة الانجليزية - الحلقة الاخيرة", url: "https://www.youtube.com/watch?v=MKN4FtGcFnY", thumb: "https://img.youtube.com/vi/MKN4FtGcFnY/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "writing_l2",
+    name: "كورس الكتابة",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1UpL7aLjdL_qwkg3b28FWR7zt_BkdTKRA/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تطوير مهارة الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 1", url: "https://www.youtube.com/watch?v=aqaWmTfhW0A", thumb: "https://img.youtube.com/vi/aqaWmTfhW0A/maxresdefault.jpg" },
+      { num: "2", title: "تطوير مهارة الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 2", url: "https://www.youtube.com/watch?v=PUhJXPrRRUA", thumb: "https://img.youtube.com/vi/PUhJXPrRRUA/maxresdefault.jpg" },
+      { num: "3", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 3", url: "https://www.youtube.com/watch?v=TXDOMX5ONfc", thumb: "https://img.youtube.com/vi/TXDOMX5ONfc/maxresdefault.jpg" },
+      { num: "4", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 4", url: "https://www.youtube.com/watch?v=LSjHkvvNhWA", thumb: "https://img.youtube.com/vi/LSjHkvvNhWA/maxresdefault.jpg" },
+      { num: "5", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 5", url: "https://www.youtube.com/watch?v=i3bjJCzhRz8", thumb: "https://img.youtube.com/vi/i3bjJCzhRz8/maxresdefault.jpg" },
+      { num: "6", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 6", url: "https://www.youtube.com/watch?v=0IcUnoBOink", thumb: "https://img.youtube.com/vi/0IcUnoBOink/maxresdefault.jpg" },
+      { num: "7", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 7", url: "https://www.youtube.com/watch?v=LGVQEO_fOIc", thumb: "https://img.youtube.com/vi/LGVQEO_fOIc/maxresdefault.jpg" },
+      { num: "8", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 8", url: "https://www.youtube.com/watch?v=L8ZM_4MqgAI", thumb: "https://img.youtube.com/vi/L8ZM_4MqgAI/maxresdefault.jpg" },
+      { num: "9", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 9", url: "https://www.youtube.com/watch?v=WXB9cUXKhv8", thumb: "https://img.youtube.com/vi/WXB9cUXKhv8/maxresdefault.jpg" },
+      { num: "10", title: "تعلم الكتابة باللغة الانجليزية - كورس الكتابة المستوى الثاني 10", url: "https://www.youtube.com/watch?v=iYvlOtKCJiY", thumb: "https://img.youtube.com/vi/iYvlOtKCJiY/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "news_l2",
+    name: "كورس الأخبار",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1vhKzeGjyY8RYYYYLp6OdaIM_BRSFUNId/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "نشرة اخبار انجليزية : تعلم فهم الاخبار بدون ترجمة : كورس الاخبار 1", url: "https://www.youtube.com/watch?v=FQY77zxXL9s", thumb: "https://img.youtube.com/vi/FQY77zxXL9s/maxresdefault.jpg" },
+      { num: "2", title: "كورس الاخبار المستوى الثاني الحلقة 2 | ابراهيم عادل", url: "https://www.youtube.com/watch?v=VSx-jQx25yA", thumb: "https://img.youtube.com/vi/VSx-jQx25yA/maxresdefault.jpg" },
+      { num: "3", title: "الزواج في الصين - نشرة اخبار انجليزية مترجمة - كورس الاخبار 3", url: "https://www.youtube.com/watch?v=2wBrClOCyME", thumb: "https://img.youtube.com/vi/2wBrClOCyME/maxresdefault.jpg" },
+      { num: "4", title: "حوت يبتلع غواص - نشرة اخبار انجليزية مترجمة - كورس الاخبار 4", url: "https://www.youtube.com/watch?v=TrJLqaXbvDA", thumb: "https://img.youtube.com/vi/TrJLqaXbvDA/maxresdefault.jpg" },
+      { num: "5", title: "ناطحة سحاب لا ترى بالعين - نشرة اخبار انجليزية مترجمة - كورس الاخبار 5", url: "https://www.youtube.com/watch?v=xO1j03zSnd4", thumb: "https://img.youtube.com/vi/xO1j03zSnd4/maxresdefault.jpg" },
+      { num: "6", title: "سرقة كوبري قطار في روسيا - نشرة اخبار انجليزية مترجمة - كورس الاخبار 6", url: "https://www.youtube.com/watch?v=Vx6HNSuHqB0", thumb: "https://img.youtube.com/vi/Vx6HNSuHqB0/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "comedy_l2",
+    name: "كورس الكوميديا",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1tSyj5fQnavF5m7HwrDEIshScsxb670W9/view?usp=sharing",
+    episodes: [
+      { num: "Intro", title: "ZAmericanEnglish Comedy Lv2 - Introduction", url: "https://drive.google.com/file/d/1LghRzdinCXb96NS2TvK5ZJfxuDqrsMBU/view?usp=sharing", thumb: "" },
+      { num: "1", title: "ZAmericanEnglish Comedy Lv2 - Ep 1", url: "https://drive.google.com/file/d/1HhLspYEdgpTCs04UigEmHKZ6ADZ_2xjb/view?usp=sharing", thumb: "" },
+      { num: "2", title: "ZAmericanEnglish Comedy Lv2 - Ep 2", url: "https://drive.google.com/file/d/1OZpuYasDCfFSeIiKRAUwfKKfVPrDYTda/view?usp=sharing", thumb: "" },
+      { num: "3", title: "ZAmericanEnglish Comedy Lv2 - Ep 3", url: "https://drive.google.com/file/d/15aBes4k-qrNA3esitJY5lTLOUpBO-FA9/view?usp=sharing", thumb: "" },
+      { num: "4", title: "ZAmericanEnglish Comedy Lv2 - Ep 4", url: "https://drive.google.com/file/d/1EZCHf0QinUIb-7JfPhPZeC2aPMoszWrK/view?usp=sharing", thumb: "" },
+      { num: "5", title: "ZAmericanEnglish Comedy Lv2 - Ep 5", url: "https://drive.google.com/file/d/1jtPFybXUloX2HA4HQBnE_jm0PiDgKckm/view?usp=sharing", thumb: "" },
+      { num: "6", title: "ZAmericanEnglish Comedy Lv2 - Ep 6", url: "https://drive.google.com/file/d/16dPb5zYNLTaeJTFd6EPPRTEUcvbPVmkL/view?usp=sharing", thumb: "" },
+      { num: "7", title: "ZAmericanEnglish Comedy Lv2 - Ep 7", url: "https://drive.google.com/file/d/1OeE6nMxsGJn2H6DdCaC4otxe7n02VdhG/view?usp=sharing", thumb: "" },
+      { num: "8", title: "ZAmericanEnglish Comedy Lv2 - Ep 8", url: "https://drive.google.com/file/d/1pLe0-My5k9PMLOtaRCiMN_Mtrnb5mzFf/view?usp=sharing", thumb: "" },
+      { num: "9", title: "ZAmericanEnglish Comedy Lv2 - Ep 9", url: "https://drive.google.com/file/d/1LZCxHbrR93mZhFR2Sk_ie4YMUHgoK20u/view?usp=sharing", thumb: "" },
+      { num: "10", title: "ZAmericanEnglish Comedy Lv2 - Ep 10", url: "https://drive.google.com/file/d/1XTTaQs45B5S6P7PQ3hmIq_-356bQLdA8/view?usp=sharing", thumb: "" },
+      { num: "11", title: "ZAmericanEnglish Comedy Lv2 - Ep 11", url: "https://drive.google.com/file/d/1wNXPBi9Uhj5t3MNK0duWtiIyGrlmzNPG/view?usp=sharing", thumb: "" },
+      { num: "12", title: "ZAmericanEnglish Comedy Lv2 - Ep 12", url: "https://drive.google.com/file/d/1EZCHf0QinUIb-7JfPhPZeC2aPMoszWrK/view?usp=sharing", thumb: "" },
+      { num: "13", title: "ZAmericanEnglish Comedy Lv2 - Ep 13", url: "https://drive.google.com/file/d/1Pw0FQGUyf8SwjLkN7f1ewZ0r_EHMnfKg/view?usp=sharing", thumb: "" },
+      { num: "14", title: "ZAmericanEnglish Comedy Lv2 - Ep 14", url: "https://drive.google.com/file/d/1Dp68ti0Gbwc3kNHLRA30SVqBhY_EWDsZ/view?usp=sharing", thumb: "" }
+    ]
+  },
+  {
+    id: "shafra_l2",
+    name: "شفرة أمريكا",
+    level: "المستوى الثاني",
+    pdfUrl: "https://drive.google.com/file/d/1lSoUiM-KS_vidJu59mHxxqnkx20chPmW/view?usp=sharing",
+    episodes: [
+      { num: "1", title: "تعلم اللغة الانجليزية بالصوت والصورة من الداخل : برنامج شفرة امريكا - الحلقة 1", url: "https://www.youtube.com/watch?v=srJUyqobyLs", thumb: "https://img.youtube.com/vi/srJUyqobyLs/maxresdefault.jpg" },
+      { num: "2", title: "برنامج شفرة امريكا - الحلقة الثانية", url: "https://www.youtube.com/watch?v=-W23Ce1iG_c", thumb: "https://img.youtube.com/vi/-W23Ce1iG_c/maxresdefault.jpg" },
+      { num: "3", title: "برنامج شفرة امريكا - الحلقة الثالثة", url: "https://www.youtube.com/watch?v=NND9xvscOEU", thumb: "https://img.youtube.com/vi/NND9xvscOEU/maxresdefault.jpg" },
+      { num: "4", title: "شفرة امريكا - الحلقة 4", url: "https://www.youtube.com/watch?v=NmlXoMdcQ2A", thumb: "https://img.youtube.com/vi/NmlXoMdcQ2A/maxresdefault.jpg" },
+      { num: "5", title: "شفرة امريكا - الحلقة 5", url: "https://www.youtube.com/watch?v=5GARRkkNpQw", thumb: "https://img.youtube.com/vi/5GARRkkNpQw/maxresdefault.jpg" },
+      { num: "6", title: "شفرة امريكا - كورس شامل لتعلم اللغة الانجليزية - الحلقة 6", url: "https://www.youtube.com/watch?v=j8VJVbetuN0", thumb: "https://img.youtube.com/vi/j8VJVbetuN0/maxresdefault.jpg" },
+      { num: "7", title: "حكاية الحلم الامريكي : تاريخ امريكا - شفرة امريكا 7", url: "https://www.youtube.com/watch?v=8GosgEHyaXU", thumb: "https://img.youtube.com/vi/8GosgEHyaXU/maxresdefault.jpg" },
+      { num: "8", title: "معاملة النساء في امريكا - برنامج شفرة امريكا 8", url: "https://www.youtube.com/watch?v=S94KA48xy7I", thumb: "https://img.youtube.com/vi/S94KA48xy7I/maxresdefault.jpg" },
+      { num: "9", title: "الدين و مصر و نساء العرب - شفرة امريكا 9", url: "https://www.youtube.com/watch?v=NUQYmtGgZnw", thumb: "https://img.youtube.com/vi/NUQYmtGgZnw/maxresdefault.jpg" }
+    ]
+  },
+  {
+    id: "story_l2",
+    name: "القصة",
+    level: "المستوى الثاني",
+    pdfUrl: "",
+    episodes: [
+      { num: "1", title: "دروس انجليزي اونلاين : ذا امريكان ستوري - المقدمة", url: "https://www.youtube.com/watch?v=82IHAg6L4UE", thumb: "https://img.youtube.com/vi/82IHAg6L4UE/maxresdefault.jpg" },
+      { num: "2", title: "ذا امريكان ستوري 1 - zero", url: "https://www.youtube.com/watch?v=qCCWnqfQ_UM", thumb: "https://img.youtube.com/vi/qCCWnqfQ_UM/maxresdefault.jpg" },
+      { num: "3", title: "ذا امريكان ستوري 1 - Hero", url: "https://www.youtube.com/watch?v=h5vAeSKgq58", thumb: "https://img.youtube.com/vi/h5vAeSKgq58/maxresdefault.jpg" },
+      { num: "4", title: "ذا امريكان ستوري 1 - Homework", url: "https://www.youtube.com/watch?v=W2b_8t_Yn5g", thumb: "https://img.youtube.com/vi/W2b_8t_Yn5g/maxresdefault.jpg" },
+      { num: "5", title: "ذا امريكان ستوري 2 - zero", url: "https://www.youtube.com/watch?v=19jzTcwma7w", thumb: "https://img.youtube.com/vi/19jzTcwma7w/maxresdefault.jpg" },
+      { num: "6", title: "ذا امريكان ستوري 2 - Hero", url: "https://www.youtube.com/watch?v=NcASecfaZNs", thumb: "https://img.youtube.com/vi/NcASecfaZNs/maxresdefault.jpg" },
+      { num: "7", title: "ذا امريكان ستوري 3 - zero", url: "https://www.youtube.com/watch?v=QJfGpXJZl80", thumb: "https://img.youtube.com/vi/QJfGpXJZl80/maxresdefault.jpg" },
+      { num: "8", title: "ذا امريكان ستوري 3 - hero", url: "https://www.youtube.com/watch?v=oIlOVa0dtBg", thumb: "https://img.youtube.com/vi/oIlOVa0dtBg/maxresdefault.jpg" },
+      { num: "9", title: "ذا امريكان ستوري 4 - zero", url: "https://www.youtube.com/watch?v=yqUazPGKk6k", thumb: "https://img.youtube.com/vi/yqUazPGKk6k/maxresdefault.jpg" },
+      { num: "10", title: "Tell me a story 2", url: "https://www.youtube.com/watch?v=Grq_1UslQW0", thumb: "https://img.youtube.com/vi/Grq_1UslQW0/maxresdefault.jpg" },
+      { num: "11", title: "Tell me a story 1", url: "https://www.youtube.com/watch?v=I66IemcRWi0", thumb: "https://img.youtube.com/vi/I66IemcRWi0/maxresdefault.jpg" },
+      { num: "12", title: "Tell me a story 3", url: "https://www.youtube.com/watch?v=r2qrEF2fcJU", thumb: "https://img.youtube.com/vi/r2qrEF2fcJU/maxresdefault.jpg" }
+    ]
+  }
+];
+
+// ===========================
+// STATE
+// ===========================
+let currentUser = null;
+let userProgress = {}; // { courseId: { epKey: true/false } }
+let activeModal = null; // current course id open in modal
+let prevCompletedCourses = new Set();
+
+// ===========================
+// STORAGE HELPERS
+// ===========================
+function storageKey() {
+  return `zae_progress_${currentUser}`;
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(storageKey());
+    userProgress = raw ? JSON.parse(raw) : {};
+  } catch { userProgress = {}; }
+}
+
+function saveProgress() {
+  localStorage.setItem(storageKey(), JSON.stringify(userProgress));
+}
+
+function isWatched(courseId, epNum) {
+  return !!(userProgress[courseId] && userProgress[courseId]['ep' + epNum]);
+}
+
+function setWatched(courseId, epNum, val) {
+  if (!userProgress[courseId]) userProgress[courseId] = {};
+  userProgress[courseId]['ep' + epNum] = val;
+  saveProgress();
+}
+
+function getWatchedCount(course) {
+  if (!userProgress[course.id]) return 0;
+  return course.episodes.filter(ep => userProgress[course.id]['ep' + ep.num]).length;
+}
+
+// ===========================
+// LOGIN / AUTH
+// ===========================
+document.getElementById('login-btn').addEventListener('click', doLogin);
+document.getElementById('username-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function doLogin() {
+  const input = document.getElementById('username-input');
+  const name = input.value.trim();
+  const err = document.getElementById('login-error');
+
+  if (!name) {
+    err.style.display = 'block';
+    input.focus();
+    return;
+  }
+  err.style.display = 'none';
+  currentUser = name;
+  loadProgress();
+  showDashboard();
+}
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  currentUser = null;
+  userProgress = {};
+  document.getElementById('dashboard-page').style.display = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+  document.getElementById('username-input').value = '';
+});
+
+// ===========================
+// DASHBOARD
+// ===========================
+function showDashboard() {
+  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('dashboard-page').style.display = 'block';
+
+  // Set user info
+  const initials = currentUser.slice(0,2).toUpperCase();
+  document.getElementById('user-avatar').textContent = initials;
+  document.getElementById('username-display').textContent = currentUser;
+
+  document.getElementById('course-count-badge').textContent = COURSES.length + ' كورس';
+
+  renderCourses();
+  updateOverallStats();
+}
+
+// ===========================
+// RENDER COURSES
+// ===========================
+function renderCourses() {
+  const grid = document.getElementById('course-grid');
+  grid.innerHTML = '';
+
+  COURSES.forEach(course => {
+    const card = buildCourseCard(course);
+    grid.appendChild(card);
+  });
+}
+
+function buildCourseCard(course) {
+  const watched = getWatchedCount(course);
+  const total = course.episodes.length;
+  const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+  const isComplete = watched === total && total > 0;
+  const isL1 = course.level === 'المستوى الأول';
+  const firstThumb = course.episodes.find(ep => ep.thumb)?.thumb || '';
+
+  const card = document.createElement('div');
+  card.className = 'course-card';
+  card.dataset.courseId = course.id;
+
+  card.innerHTML = `
+    <div class="card-thumb-wrapper">
+      ${firstThumb
+        ? `<img class="card-thumb" src="${firstThumb}" alt="${course.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : ''
+      }
+      <div class="card-thumb-placeholder" style="${firstThumb ? 'display:none' : ''}">
+        <span class="ph-icon">🎬</span>
+        <span>${course.name}</span>
+      </div>
+      <div class="card-completed-badge ${isComplete ? 'show' : ''}">
+        ✓ مكتمل
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="card-name">${course.name}</div>
+        <div class="card-level ${isL1 ? 'level-1' : 'level-2'}">${course.level}</div>
+      </div>
+      <div class="card-ep-count">${total} حلقة</div>
+      <div class="card-progress-wrap">
+        <div class="card-progress-label">
+          <span><span class="watched-count">${watched}</span> / ${total} شاهدت</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="card-progress-bar">
+          <div class="card-progress-fill" style="width:0%" data-target="${pct}%"></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-episodes" onclick="openModal('${course.id}')">
+          ▶ عرض الحلقات
+        </button>
+        ${course.pdfUrl
+          ? `<a class="btn-pdf" href="${course.pdfUrl}" target="_blank" rel="noopener">📄 PDF</a>`
+          : ''
+        }
+      </div>
+    </div>
+  `;
+
+  // Animate progress bar after render
+  requestAnimationFrame(() => {
+    const fill = card.querySelector('.card-progress-fill');
+    if (fill) setTimeout(() => { fill.style.width = pct + '%'; }, 100);
+  });
+
+  return card;
+}
+
+function updateOverallStats() {
+  let totalWatched = 0, totalEps = 0, completedCourses = 0;
+  const nowComplete = new Set();
+
+  COURSES.forEach(course => {
+    const w = getWatchedCount(course);
+    const t = course.episodes.length;
+    totalWatched += w;
+    totalEps += t;
+    if (w === t && t > 0) { completedCourses++; nowComplete.add(course.id); }
+  });
+
+  const pct = totalEps > 0 ? Math.round((totalWatched / totalEps) * 100) : 0;
+  const circ = 251.2;
+  const offset = circ - (circ * pct / 100);
+
+  document.getElementById('ring-pct').textContent = pct + '%';
+  document.getElementById('stat-watched').textContent = totalWatched;
+  document.getElementById('stat-total').textContent = totalEps;
+  document.getElementById('stat-courses').textContent = completedCourses;
+
+  setTimeout(() => {
+    document.getElementById('ring-progress').style.strokeDashoffset = offset;
+    document.getElementById('overall-bar').style.width = pct + '%';
+  }, 200);
+
+  // Check for newly completed courses → celebrate
+  nowComplete.forEach(id => {
+    if (!prevCompletedCourses.has(id)) {
+      setTimeout(() => launchConfetti(), 300);
+    }
+  });
+  prevCompletedCourses = nowComplete;
+}
+
+function updateCardUI(courseId) {
+  const card = document.querySelector(`.course-card[data-course-id="${courseId}"]`);
+  if (!card) return;
+
+  const course = COURSES.find(c => c.id === courseId);
+  const watched = getWatchedCount(course);
+  const total = course.episodes.length;
+  const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+  const isComplete = watched === total && total > 0;
+
+  const fill = card.querySelector('.card-progress-fill');
+  if (fill) fill.style.width = pct + '%';
+
+  const wc = card.querySelector('.watched-count');
+  if (wc) wc.textContent = watched;
+
+  const pctEl = card.querySelector('.card-progress-label span:last-child');
+  if (pctEl) pctEl.textContent = pct + '%';
+
+  const badge = card.querySelector('.card-completed-badge');
+  if (badge) badge.classList.toggle('show', isComplete);
+}
+
+// ===========================
+// MODAL
+// ===========================
+function openModal(courseId) {
+  activeModal = courseId;
+  const course = COURSES.find(c => c.id === courseId);
+  const overlay = document.getElementById('modal-overlay');
+  const isL1 = course.level === 'المستوى الأول';
+
+  document.getElementById('modal-title').textContent = course.name;
+  const lvlBadge = document.getElementById('modal-level-badge');
+  lvlBadge.textContent = course.level;
+  lvlBadge.className = `card-level modal-level ${isL1 ? 'level-1' : 'level-2'}`;
+
+  renderModalEpisodes(course);
+  updateModalProgress(course);
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  activeModal = null;
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function renderModalEpisodes(course) {
+  const body = document.getElementById('modal-body');
+  body.innerHTML = '';
+
+  course.episodes.forEach(ep => {
+    const watched = isWatched(course.id, ep.num);
+    const row = document.createElement('div');
+    row.className = `ep-row ${watched ? 'watched' : ''}`;
+    row.dataset.epNum = ep.num;
+
+    const hasThumb = !!ep.thumb;
+
+    row.innerHTML = `
+      <div class="ep-thumb-wrap">
+        ${hasThumb
+          ? `<img class="ep-thumb" src="${ep.thumb}" alt="ep ${ep.num}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+          : ''
+        }
+        <div class="ep-thumb-ph" style="${hasThumb ? 'display:none' : ''}">
+          <span>${course.name}<br>EP ${ep.num}</span>
+        </div>
+        <div class="ep-watched-overlay">
+          <div class="ep-check-icon">✓</div>
+        </div>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num-badge">الحلقة ${ep.num}</div>
+        <div class="ep-title">${ep.title}</div>
+      </div>
+      <div class="ep-controls">
+        <label class="ep-checkbox" title="علّم كمشاهَد">
+          <input type="checkbox" ${watched ? 'checked' : ''} data-ep="${ep.num}">
+          <div class="custom-checkbox"></div>
+          <span class="ep-checkbox-label">${watched ? 'شاهدتها ✓' : 'شاهدتها؟'}</span>
+        </label>
+        <a class="btn-watch" href="${ep.url}" target="_blank" rel="noopener" title="شاهد الحلقة">
+          🎬 شاهد
+        </a>
+      </div>
+    `;
+
+    // Checkbox handler
+    const cb = row.querySelector('input[type="checkbox"]');
+    cb.addEventListener('change', () => {
+      const val = cb.checked;
+      setWatched(course.id, ep.num, val);
+      row.classList.toggle('watched', val);
+      row.querySelector('.ep-checkbox-label').textContent = val ? 'شاهدتها ✓' : 'شاهدتها؟';
+
+      const prevPct = getWatchedCount(course) - (val ? 0 : 0); // recalculate
+      updateModalProgress(course);
+      updateCardUI(course.id);
+      updateOverallStats();
+
+      if (val) showToast('تم التسجيل ✓', 'green');
+    });
+
+    body.appendChild(row);
+  });
+}
+
+function updateModalProgress(course) {
+  const watched = getWatchedCount(course);
+  const total = course.episodes.length;
+  const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+
+  document.getElementById('modal-progress-fill').style.width = pct + '%';
+  document.getElementById('modal-watched-count').textContent = watched;
+  document.getElementById('modal-total-count').textContent = total;
+  document.getElementById('modal-pct-text').textContent = pct + '%';
+}
+
+// Mark all
+document.getElementById('btn-mark-all').addEventListener('click', () => {
+  if (!activeModal) return;
+  const course = COURSES.find(c => c.id === activeModal);
+  course.episodes.forEach(ep => setWatched(course.id, ep.num, true));
+
+  // Update all rows
+  document.querySelectorAll('#modal-body .ep-row').forEach(row => {
+    row.classList.add('watched');
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = true;
+    const lbl = row.querySelector('.ep-checkbox-label');
+    if (lbl) lbl.textContent = 'شاهدتها ✓';
+  });
+
+  updateModalProgress(course);
+  updateCardUI(course.id);
+  updateOverallStats();
+  showToast('تم تعليم كل الحلقات! 🎉', 'gold');
+});
+
+// Reset
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if (!activeModal) return;
+  const course = COURSES.find(c => c.id === activeModal);
+  if (!confirm(`إزاي تعيد تعيين تقدمك في كورس "${course.name}"؟ هيتمسح كل حاجة.`)) return;
+
+  userProgress[course.id] = {};
+  saveProgress();
+
+  document.querySelectorAll('#modal-body .ep-row').forEach(row => {
+    row.classList.remove('watched');
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = false;
+    const lbl = row.querySelector('.ep-checkbox-label');
+    if (lbl) lbl.textContent = 'شاهدتها؟';
+  });
+
+  updateModalProgress(course);
+  updateCardUI(course.id);
+  updateOverallStats();
+  showToast('تم إعادة تعيين التقدم', '');
+});
+
+// ===========================
+// CONFETTI
+// ===========================
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#f0a500', '#ffbe3d', '#fff', '#22c55e', '#3b82f6', '#a78bfa'];
+  const shapes = ['■', '●', '▲', '★', '◆'];
+
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const left = Math.random() * 100;
+    const delay = Math.random() * 1.5;
+    const duration = 2.5 + Math.random() * 2;
+    const size = 8 + Math.random() * 8;
+
+    piece.style.cssText = `
+      left: ${left}%;
+      color: ${color};
+      font-size: ${size}px;
+      animation-duration: ${duration}s;
+      animation-delay: ${delay}s;
+    `;
+    piece.textContent = shape;
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), (delay + duration + 0.2) * 1000);
+  }
+}
+
+// ===========================
+// TOAST
+// ===========================
+let toastTimeout;
+function showToast(msg, type = '') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast ${type}`;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ===========================
+// INIT: Check if already logged in via query or last user
+// ===========================
+// (No auto-login by default; user must type name each visit for privacy)
+
+</script>
+</body>
+</html>
